@@ -11,7 +11,7 @@ var builder = WebApplication.CreateBuilder(new WebApplicationOptions
 if (string.IsNullOrEmpty(builder.Configuration["urls"]))
 {
     var port = int.TryParse(Environment.GetEnvironmentVariable("PORT"), out var value) && value is > 0 and <= 65535
-        ? value : 3000;
+        ? value : 3007;
     builder.WebHost.UseUrls($"http://localhost:{port}");
 }
 
@@ -21,7 +21,7 @@ var databasePath = Environment.GetEnvironmentVariable("DATABASE_PATH")
     ?? Path.Combine(dataRoot, "data", "tickets.db");
 builder.Services.AddSingleton(_ => new TicketStore(databasePath));
 var app = builder.Build();
-// Initialize schema before accepting requests, and dispose the connection on shutdown.
+
 _ = app.Services.GetRequiredService<TicketStore>();
 
 app.Use(async (context, next) =>
